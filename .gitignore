@@ -1,0 +1,11 @@
+.vendor/
+.venv/
+__pycache__/
+*.pyc
+*.pyo
+evse_guard.db
+evse_guard.db-shm
+evse_guard.db-wal
+.env
+.DS_Store
+Thumbs.db

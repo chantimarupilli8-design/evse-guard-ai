@@ -1,0 +1,833 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>EVSE Guard AI — Transformer-Based EV Charging Cyberattack Detection</title>
+  <link rel="stylesheet" href="/static/css/styles.css" />
+  <script src="/static/js/chart.umd.min.js" defer></script>
+  <script src="/static/js/app.js" defer></script>
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Sidebar -->
+    <aside class="sidebar" id="sidebar">
+      <div class="brand">
+        <div class="brand-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+            <path d="M13 7l-4 6h4l-1 4 4-6h-4l1-4z"/>
+          </svg>
+        </div>
+        <div class="brand-text">
+          <span class="brand-name">EVSE Guard AI</span>
+          <span class="brand-sub">Transformer IDS · VIIT</span>
+        </div>
+        <button class="icon-btn sidebar-close" id="sidebarClose" aria-label="Close navigation">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
+      </div>
+
+      <nav class="nav-list" aria-label="Primary">
+        <button class="nav-item active" data-view="overview">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/></svg>
+          <span>Overview</span>
+        </button>
+        <button class="nav-item" data-view="analyze">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+          <span>Analyze CSV</span>
+        </button>
+        <button class="nav-item" data-view="inspector">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+          <span>Live Inspector</span>
+        </button>
+        <button class="nav-item" data-view="history">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"/><path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"/></svg>
+          <span>History Log</span>
+        </button>
+        <button class="nav-item" data-view="metrics">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
+          <span>Model & Metrics</span>
+        </button>
+        <button class="nav-item" data-view="about">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
+          <span>About Report</span>
+        </button>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div class="status-card">
+          <div class="status-row">
+            <span class="pulse-dot"></span>
+            <span id="sidebarEngineLabel">PyTorch Transformer</span>
+          </div>
+          <div class="status-meta" id="sidebarModelMeta">2 Layers · 4 Heads · Dim 64</div>
+          <div class="status-meta subtle">SQLite Connected · Synthetic Data</div>
+        </div>
+        <div class="sidebar-credit">
+          <strong>VIIT · Dept. of IT</strong>
+          <span>DTI Course · 2026–27</span>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main area -->
+    <div class="main-wrap">
+      <!-- Topbar -->
+      <header class="topbar">
+        <div class="topbar-left">
+          <button class="icon-btn menu-btn" id="menuBtn" aria-label="Open navigation">
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+          </button>
+          <div>
+            <h1 class="page-title" id="pageTitle">Security Overview</h1>
+            <p class="page-subtitle" id="pageSubtitle">Transformer-based intrusion detection for EVSE charging infrastructure</p>
+          </div>
+        </div>
+        <div class="topbar-right">
+          <span class="pill-badge pill-info" title="Prototype runs on synthetic EVSE network traffic data">
+            <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>
+            Academic Prototype
+          </span>
+          <button class="btn btn-ghost btn-sm" id="quickSampleBtn" title="Download sample CSV file">
+            <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+            Sample CSV
+          </button>
+          <button class="icon-btn" id="themeToggle" aria-label="Toggle color theme" title="Switch Dark / Light theme">
+            <svg id="iconSun" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
+            <svg id="iconMoon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" style="display:none"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+          </button>
+        </div>
+      </header>
+
+      <!-- Content Views -->
+      <main class="content">
+        <!-- ================= VIEW 1: OVERVIEW ================= -->
+        <section class="view active" id="view-overview">
+          <!-- Hero strip -->
+          <div class="hero-banner">
+            <div class="hero-copy">
+              <div class="eyebrow">Vignan's Institute of Information Technology · Dept. of IT</div>
+              <h2>EVSE Guard AI Threat Intelligence Dashboard</h2>
+              <p>Real-time batch &amp; flow inspection using a 2-layer Transformer Encoder with 4-head self-attention to detect DoS floods, Data Tampering, Unauthorized Access, and Malware-related Activity across EV charging networks.</p>
+              <div class="hero-actions">
+                <button class="btn btn-primary" data-jump="analyze">
+                  <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+                  Upload CSV Dataset
+                </button>
+                <button class="btn btn-secondary" data-jump="inspector">
+                  <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+                  Inspect Live Flow
+                </button>
+                <button class="btn btn-ghost" data-jump="metrics">View Model Metrics</button>
+              </div>
+            </div>
+            <div class="hero-stat-ring">
+              <div class="ring-value" id="heroAccuracy">--%</div>
+              <div class="ring-label">Live Test Accuracy</div>
+              <div class="ring-sub" id="heroConfidence">Avg Conf: --%</div>
+            </div>
+          </div>
+
+          <!-- KPI Strip matching Table 5.3.2 -->
+          <div class="kpi-grid kpi-6">
+            <div class="kpi-card">
+              <div class="kpi-top">
+                <span class="kpi-label">Total Records</span>
+                <span class="kpi-dot dot-slate"></span>
+              </div>
+              <div class="kpi-value" id="kpiTotal">0</div>
+              <div class="kpi-foot" id="kpiBatches">0 batches analyzed</div>
+            </div>
+            <div class="kpi-card accent-normal">
+              <div class="kpi-top">
+                <span class="kpi-label">Normal Traffic</span>
+                <span class="kpi-dot dot-normal"></span>
+              </div>
+              <div class="kpi-value" id="kpiNormal">0</div>
+              <div class="kpi-foot">Class 0 · Safe</div>
+            </div>
+            <div class="kpi-card accent-dos">
+              <div class="kpi-top">
+                <span class="kpi-label">DoS Attacks</span>
+                <span class="kpi-dot dot-dos"></span>
+              </div>
+              <div class="kpi-value" id="kpiDos">0</div>
+              <div class="kpi-foot">Class 1 · Critical</div>
+            </div>
+            <div class="kpi-card accent-tampering">
+              <div class="kpi-top">
+                <span class="kpi-label">Data Tampering</span>
+                <span class="kpi-dot dot-tampering"></span>
+              </div>
+              <div class="kpi-value" id="kpiTampering">0</div>
+              <div class="kpi-foot">Class 2 · High</div>
+            </div>
+            <div class="kpi-card accent-unauth">
+              <div class="kpi-top">
+                <span class="kpi-label">Unauthorized</span>
+                <span class="kpi-dot dot-unauth"></span>
+              </div>
+              <div class="kpi-value" id="kpiUnauth">0</div>
+              <div class="kpi-foot">Class 3 · High</div>
+            </div>
+            <div class="kpi-card accent-malware">
+              <div class="kpi-top">
+                <span class="kpi-label">Malware</span>
+                <span class="kpi-dot dot-malware"></span>
+              </div>
+              <div class="kpi-value" id="kpiMalware">0</div>
+              <div class="kpi-foot">Class 4 · Critical</div>
+            </div>
+          </div>
+
+          <!-- Charts row -->
+          <div class="grid-2-1">
+            <div class="card">
+              <div class="card-header">
+                <div>
+                  <h3>Classification Distribution</h3>
+                  <p class="card-sub">Detected traffic records stored in SQLite across all 5 classes</p>
+                </div>
+                <span class="tag" id="overviewThreatTag">Threat Rate: 0%</span>
+              </div>
+              <div class="chart-box"><canvas id="overviewDistChart"></canvas></div>
+            </div>
+            <div class="card">
+              <div class="card-header">
+                <div>
+                  <h3>Safe vs Attack Share</h3>
+                  <p class="card-sub">Cumulative threat composition</p>
+                </div>
+              </div>
+              <div class="chart-box"><canvas id="overviewShareChart"></canvas></div>
+            </div>
+          </div>
+
+          <!-- Recent Batches & Recent Records -->
+          <div class="grid-1-2">
+            <div class="card">
+              <div class="card-header">
+                <div>
+                  <h3>Recent Analysis Runs</h3>
+                  <p class="card-sub">Latest CSV uploads &amp; demo batches</p>
+                </div>
+                <button class="btn btn-ghost btn-xs" data-jump="history">See all</button>
+              </div>
+              <div id="recentBatchesList" class="batch-list"></div>
+            </div>
+            <div class="card">
+              <div class="card-header">
+                <div>
+                  <h3>Recent Detections</h3>
+                  <p class="card-sub">Latest classified EVSE network flows from SQLite</p>
+                </div>
+                <button class="btn btn-ghost btn-xs" data-jump="history">Open log</button>
+              </div>
+              <div class="table-wrap">
+                <table class="data-table">
+                  <thead>
+                    <tr>
+                      <th>ID</th>
+                      <th>Timestamp</th>
+                      <th>Packets / Bytes</th>
+                      <th>Predicted Class</th>
+                      <th>Confidence</th>
+                      <th>Status</th>
+                    </tr>
+                  </thead>
+                  <tbody id="overviewRecentBody"></tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ================= VIEW 2: ANALYZE CSV ================= -->
+        <section class="view" id="view-analyze">
+          <div class="grid-1-1">
+            <div class="card">
+              <div class="card-header">
+                <div>
+                  <h3>Upload Network Traffic CSV</h3>
+                  <p class="card-sub">Accepts the 9 EVSE traffic features from Table 5.2.2 (label optional)</p>
+                </div>
+                <a class="btn btn-ghost btn-xs" href="/api/sample-csv">Download Sample</a>
+              </div>
+
+              <div class="dropzone" id="csvDropzone" tabindex="0" role="button" aria-label="Drop CSV file here or click to browse">
+                <input type="file" id="csvFileInput" accept=".csv" hidden />
+                <div class="dropzone-icon">
+                  <svg viewBox="0 0 24 24" width="32" height="32" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+                </div>
+                <h4>Drag &amp; drop your EVSE CSV dataset here</h4>
+                <p>or <span class="link-accent">browse files</span> from your computer (max 15 MB)</p>
+                <div class="dropzone-schema">
+                  Required: <code>flow_duration</code>, <code>protocol_code</code>, <code>source_port</code>, <code>dest_port</code>, <code>packet_count</code>, <code>byte_count</code>, <code>avg_packet_size</code>, <code>failed_auth_count</code>, <code>data_change_flag</code>
+                </div>
+              </div>
+
+              <div class="demo-bar">
+                <span class="demo-label">Quick demo datasets:</span>
+                <button class="btn btn-secondary btn-sm" id="runDemo50">Run 50-Record Sample</button>
+                <button class="btn btn-secondary btn-sm" id="runDemo500">Run 500-Record Batch</button>
+                <a class="btn btn-ghost btn-sm" href="/api/sample-csv?full=true">Full 5,000 CSV</a>
+              </div>
+              <div id="uploadError" class="alert alert-danger" style="display:none"></div>
+            </div>
+
+            <div class="card">
+              <div class="card-header">
+                <div>
+                  <h3>8-Step Preprocessing &amp; Detection Pipeline</h3>
+                  <p class="card-sub">Follows Report Algorithm 4.2 &amp; Section 5.2.3</p>
+                </div>
+                <span class="tag" id="pipelineStateTag">Idle</span>
+              </div>
+              <div class="pipeline-steps" id="pipelineSteps">
+                <div class="pipe-step" data-step="1"><span class="pipe-num">1</span><div><strong>Dataset Loading</strong><span>Read CSV records &amp; header schema</span></div></div>
+                <div class="pipe-step" data-step="2"><span class="pipe-num">2</span><div><strong>Data Validation</strong><span>Verify required 9 traffic features</span></div></div>
+                <div class="pipe-step" data-step="3"><span class="pipe-num">3</span><div><strong>Missing Values</strong><span>Impute gaps using training medians</span></div></div>
+                <div class="pipe-step" data-step="4"><span class="pipe-num">4</span><div><strong>Deduplication</strong><span>Remove exact duplicate flow records</span></div></div>
+                <div class="pipe-step" data-step="5"><span class="pipe-num">5</span><div><strong>Categorical Encoding</strong><span>Map protocol names (TCP/UDP/TLS)</span></div></div>
+                <div class="pipe-step" data-step="6"><span class="pipe-num">6</span><div><strong>Feature Normalization</strong><span>Log-transform &amp; Min-Max scaling</span></div></div>
+                <div class="pipe-step" data-step="7"><span class="pipe-num">7</span><div><strong>Transformer Inference</strong><span>2-layer, 4-head self-attention forward pass</span></div></div>
+                <div class="pipe-step" data-step="8"><span class="pipe-num">8</span><div><strong>SQLite Storage &amp; Charts</strong><span>Persist predictions &amp; render insights</span></div></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Results Container -->
+          <div id="analyzeResultsWrap" style="display:none">
+            <div class="kpi-grid kpi-5" style="margin-top: 20px;">
+              <div class="kpi-card">
+                <div class="kpi-label">Batch Records</div>
+                <div class="kpi-value" id="batchTotal">0</div>
+                <div class="kpi-foot" id="batchFilename">-</div>
+              </div>
+              <div class="kpi-card accent-normal">
+                <div class="kpi-label">Normal Flows</div>
+                <div class="kpi-value" id="batchNormal">0</div>
+                <div class="kpi-foot">Classified Safe</div>
+              </div>
+              <div class="kpi-card accent-dos">
+                <div class="kpi-label">Attacks Detected</div>
+                <div class="kpi-value" id="batchAttacks">0</div>
+                <div class="kpi-foot">Classes 1–4</div>
+              </div>
+              <div class="kpi-card">
+                <div class="kpi-label">Avg Confidence</div>
+                <div class="kpi-value" id="batchConf">0%</div>
+                <div class="kpi-foot">Softmax top-class</div>
+              </div>
+              <div class="kpi-card accent-malware">
+                <div class="kpi-label">Batch Accuracy</div>
+                <div class="kpi-value" id="batchAcc">N/A</div>
+                <div class="kpi-foot" id="batchPrepNote">Preprocessing clean</div>
+              </div>
+            </div>
+
+            <div class="grid-1-2" style="margin-top: 20px;">
+              <div class="card">
+                <div class="card-header">
+                  <div>
+                    <h3>Batch Breakdown</h3>
+                    <p class="card-sub">Predicted category counts</p>
+                  </div>
+                </div>
+                <div class="chart-box"><canvas id="batchDistChart"></canvas></div>
+              </div>
+              <div class="card">
+                <div class="card-header">
+                  <div>
+                    <h3>Classified Records</h3>
+                    <p class="card-sub" id="batchTableMeta">Showing latest batch</p>
+                  </div>
+                  <div class="inline-controls">
+                    <select id="batchClassFilter" class="select-input">
+                      <option value="">All Classes</option>
+                      <option value="0">Normal Traffic</option>
+                      <option value="1">DoS Attack</option>
+                      <option value="2">Data Tampering</option>
+                      <option value="3">Unauthorized Access</option>
+                      <option value="4">Malware-related</option>
+                    </select>
+                    <button class="btn btn-secondary btn-xs" id="exportBatchBtn">Export CSV</button>
+                  </div>
+                </div>
+                <div class="table-wrap table-scroll">
+                  <table class="data-table">
+                    <thead>
+                      <tr>
+                        <th>#</th>
+                        <th>Duration</th>
+                        <th>Proto</th>
+                        <th>Ports</th>
+                        <th>Packets</th>
+                        <th>Bytes</th>
+                        <th>FailAuth</th>
+                        <th>Chg</th>
+                        <th>Prediction</th>
+                        <th>Conf</th>
+                        <th>Match</th>
+                      </tr>
+                    </thead>
+                    <tbody id="batchResultsBody"></tbody>
+                  </table>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ================= VIEW 3: LIVE INSPECTOR ================= -->
+        <section class="view" id="view-inspector">
+          <div class="card" style="margin-bottom: 20px;">
+            <div class="card-header">
+              <div>
+                <h3>Scenario Presets (Report Table 5.2.2)</h3>
+                <p class="card-sub">Click any illustrative traffic flow to load its exact feature vector and inspect Transformer attention weights</p>
+              </div>
+            </div>
+            <div class="preset-grid" id="presetButtons"></div>
+          </div>
+
+          <div class="grid-1-1">
+            <!-- Feature Form -->
+            <div class="card">
+              <div class="card-header">
+                <div>
+                  <h3>EVSE Network Flow Features</h3>
+                  <p class="card-sub">Adjust any parameter and run live PyTorch inference</p>
+                </div>
+                <label class="checkbox-label">
+                  <input type="checkbox" id="inspSaveHistory" checked />
+                  Save to SQLite
+                </label>
+              </div>
+              <form id="inspectorForm" class="feature-form">
+                <div class="form-grid">
+                  <label class="field">
+                    <span>Flow Duration (s)</span>
+                    <input type="number" step="1" min="0" name="flow_duration" value="120" required />
+                  </label>
+                  <label class="field">
+                    <span>Protocol Code</span>
+                    <select name="protocol_code">
+                      <option value="1">1 — TCP / HTTPS / OCPP</option>
+                      <option value="2">2 — UDP</option>
+                      <option value="3">3 — TLS / Secure</option>
+                    </select>
+                  </label>
+                  <label class="field">
+                    <span>Source Port</span>
+                    <input type="number" min="0" max="65535" name="source_port" value="443" required />
+                  </label>
+                  <label class="field">
+                    <span>Destination Port</span>
+                    <input type="number" min="0" max="65535" name="dest_port" value="5000" required />
+                  </label>
+                  <label class="field">
+                    <span>Packet Count</span>
+                    <input type="number" step="1" min="0" name="packet_count" value="25" required />
+                  </label>
+                  <label class="field">
+                    <span>Byte Count</span>
+                    <input type="number" step="1" min="0" name="byte_count" value="2500" required />
+                  </label>
+                  <label class="field">
+                    <span>Avg Packet Size (bytes)</span>
+                    <input type="number" step="0.1" min="0" name="avg_packet_size" value="100" required />
+                  </label>
+                  <label class="field">
+                    <span>Failed Auth Count</span>
+                    <input type="number" step="1" min="0" name="failed_auth_count" value="0" required />
+                  </label>
+                  <label class="field field-span-2">
+                    <span>Data Change Flag (Suspected Modification)</span>
+                    <select name="data_change_flag">
+                      <option value="0">0 — No suspected modification</option>
+                      <option value="1">1 — Suspected data modification</option>
+                    </select>
+                  </label>
+                </div>
+                <button type="submit" class="btn btn-primary btn-block" id="analyzeSingleBtn">
+                  <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+                  Classify Flow &amp; Visualize Attention
+                </button>
+              </form>
+            </div>
+
+            <!-- Prediction Result -->
+            <div class="card">
+              <div class="card-header">
+                <div>
+                  <h3>Prediction &amp; Softmax Distribution</h3>
+                  <p class="card-sub">Live Transformer classification scores across all 5 categories</p>
+                </div>
+                <span class="badge" id="inspStatusBadge">Ready</span>
+              </div>
+
+              <div class="verdict-box" id="verdictBox">
+                <div class="verdict-main">
+                  <span class="verdict-eyebrow">Predicted Traffic Category</span>
+                  <div class="verdict-label" id="inspPredLabel">Normal Traffic</div>
+                  <div class="verdict-meta" id="inspPredMeta">Confidence: --% · Severity: --</div>
+                </div>
+              </div>
+
+              <div class="chart-box chart-sm"><canvas id="inspectorProbChart"></canvas></div>
+
+              <div class="importance-block">
+                <div class="subhead">Top Attended Input Features</div>
+                <div id="featureImportanceChips" class="chip-row"></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Multi-Head Self-Attention Heatmap -->
+          <div class="card" style="margin-top: 20px;">
+            <div class="card-header">
+              <div>
+                <h3>Multi-Head Self-Attention Heatmap</h3>
+                <p class="card-sub">Actual <code>softmax(QKᵀ / √dₖ)</code> weights extracted from Layer 2 of the live Transformer Encoder</p>
+              </div>
+              <div class="segmented" id="headSelector">
+                <button type="button" class="seg-btn active" data-head="avg">Average</button>
+                <button type="button" class="seg-btn" data-head="0">Head 1</button>
+                <button type="button" class="seg-btn" data-head="1">Head 2</button>
+                <button type="button" class="seg-btn" data-head="2">Head 3</button>
+                <button type="button" class="seg-btn" data-head="3">Head 4</button>
+              </div>
+            </div>
+            <div class="heatmap-wrap" id="attentionHeatmap"></div>
+            <div class="heatmap-legend">
+              <span>Low attention (0.00)</span>
+              <div class="legend-bar"></div>
+              <span>High attention (0.45+)</span>
+            </div>
+          </div>
+        </section>
+
+        <!-- ================= VIEW 4: HISTORY LOG ================= -->
+        <section class="view" id="view-history">
+          <div class="card">
+            <div class="card-header wrap">
+              <div>
+                <h3>SQLite Detection History</h3>
+                <p class="card-sub" id="historyCountMeta">Loading stored records…</p>
+              </div>
+              <div class="inline-controls wrap">
+                <input type="search" id="historySearch" class="text-input" placeholder="Search label, source, date…" />
+                <select id="historyClassFilter" class="select-input">
+                  <option value="">All Classes</option>
+                  <option value="0">Normal Traffic</option>
+                  <option value="1">DoS Attack</option>
+                  <option value="2">Data Tampering</option>
+                  <option value="3">Unauthorized Access</option>
+                  <option value="4">Malware-related</option>
+                </select>
+                <select id="historyStatusFilter" class="select-input">
+                  <option value="">All Status</option>
+                  <option value="Safe">Safe</option>
+                  <option value="Attack">Attack</option>
+                </select>
+                <select id="historyBatchFilter" class="select-input">
+                  <option value="">All Batches</option>
+                </select>
+                <a class="btn btn-secondary btn-sm" id="exportHistoryBtn" href="/api/history/export">Export CSV</a>
+                <button class="btn btn-danger-ghost btn-sm" id="clearHistoryBtn">Clear Log</button>
+              </div>
+            </div>
+            <div class="table-wrap table-scroll-lg">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>ID</th>
+                    <th>Timestamp</th>
+                    <th>Source</th>
+                    <th>Duration</th>
+                    <th>Proto</th>
+                    <th>Packets</th>
+                    <th>Bytes</th>
+                    <th>FailAuth</th>
+                    <th>Chg</th>
+                    <th>Predicted Class</th>
+                    <th>Confidence</th>
+                    <th>Status</th>
+                    <th>Details</th>
+                  </tr>
+                </thead>
+                <tbody id="historyTableBody"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- ================= VIEW 5: MODEL & METRICS ================= -->
+        <section class="view" id="view-metrics">
+          <!-- Mode switch -->
+          <div class="card metrics-banner">
+            <div>
+              <div class="segmented" id="metricsModeSwitch">
+                <button type="button" class="seg-btn active" data-mode="live">Live Trained Model (Executed)</button>
+                <button type="button" class="seg-btn" data-mode="reference">Report Reference (Simulated)</button>
+              </div>
+              <p class="banner-note" id="metricsSourceNote">Showing executed Transformer Encoder metrics evaluated on the held-out 20% test split of the 5,000-record synthetic dataset.</p>
+            </div>
+            <button class="btn btn-primary btn-sm" id="openRetrainBtn">
+              <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2"><polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/></svg>
+              Retrain Model
+            </button>
+          </div>
+
+          <!-- Retrain Drawer Panel -->
+          <div class="card" id="retrainPanel" style="display:none; margin-top: 16px;">
+            <div class="card-header">
+              <div>
+                <h3>Train / Tune Transformer Hyperparameters</h3>
+                <p class="card-sub">Matches Report Table 5.2.4 defaults (runs live Transformer CPU training on the 5,000-record synthetic dataset)</p>
+              </div>
+              <button class="icon-btn" id="closeRetrainBtn" aria-label="Close">✕</button>
+            </div>
+            <form id="retrainForm" class="retrain-grid">
+              <label class="field"><span>Epochs</span><input type="number" name="epochs" min="5" max="40" value="20" /></label>
+              <label class="field"><span>Batch Size</span><input type="number" name="batch_size" min="16" max="128" step="16" value="32" /></label>
+              <label class="field"><span>Learning Rate</span><input type="number" name="learning_rate" step="0.0005" min="0.0001" max="0.02" value="0.001" /></label>
+              <label class="field"><span>Dropout</span><input type="number" name="dropout" step="0.05" min="0" max="0.4" value="0.1" /></label>
+              <label class="field"><span>Embed Dim</span><select name="embed_dim"><option value="32">32</option><option value="64" selected>64</option><option value="128">128</option></select></label>
+              <label class="field"><span>Attention Heads</span><select name="num_heads"><option value="2">2</option><option value="4" selected>4</option><option value="8">8</option></select></label>
+              <label class="field"><span>Encoder Layers</span><select name="num_layers"><option value="1">1</option><option value="2" selected>2</option><option value="3">3</option></select></label>
+              <div class="retrain-action">
+                <button type="submit" class="btn btn-primary" id="startRetrainBtn">Start Training</button>
+              </div>
+            </form>
+            <div id="retrainStatus" class="retrain-status"></div>
+          </div>
+
+          <!-- KPI row -->
+          <div class="kpi-grid kpi-4" style="margin-top: 20px;">
+            <div class="kpi-card accent-normal">
+              <div class="kpi-label">Accuracy</div>
+              <div class="kpi-value" id="metricAcc">--%</div>
+              <div class="kpi-foot" id="metricCorrect">-- / -- correct</div>
+            </div>
+            <div class="kpi-card accent-malware">
+              <div class="kpi-label">Macro Precision</div>
+              <div class="kpi-value" id="metricPrec">--%</div>
+              <div class="kpi-foot">Avg across 5 classes</div>
+            </div>
+            <div class="kpi-card accent-tampering">
+              <div class="kpi-label">Macro Recall</div>
+              <div class="kpi-value" id="metricRec">--%</div>
+              <div class="kpi-foot">Attack detection sensitivity</div>
+            </div>
+            <div class="kpi-card accent-unauth">
+              <div class="kpi-label">Macro F1-Score</div>
+              <div class="kpi-value" id="metricF1">--%</div>
+              <div class="kpi-foot">Balanced harmonic mean</div>
+            </div>
+          </div>
+
+          <!-- Confusion matrix + Per-class chart -->
+          <div class="grid-1-1" style="margin-top: 20px;">
+            <div class="card">
+              <div class="card-header">
+                <div>
+                  <h3>5×5 Confusion Matrix</h3>
+                  <p class="card-sub">Rows = Actual class · Columns = Predicted class</p>
+                </div>
+                <span class="tag" id="cmTag">1,000 test records</span>
+              </div>
+              <div id="confusionMatrixWrap" class="cm-wrap"></div>
+            </div>
+            <div class="card">
+              <div class="card-header">
+                <div>
+                  <h3>Per-Class Performance</h3>
+                  <p class="card-sub">Precision, Recall, and F1-Score by traffic category</p>
+                </div>
+              </div>
+              <div class="chart-box"><canvas id="perClassChart"></canvas></div>
+            </div>
+          </div>
+
+          <!-- Training Curve + Model Comparison -->
+          <div class="grid-1-1" style="margin-top: 20px;">
+            <div class="card">
+              <div class="card-header">
+                <div>
+                  <h3>Training Loss &amp; Accuracy Curves</h3>
+                  <p class="card-sub">Real epoch-by-epoch convergence from the executed training run</p>
+                </div>
+                <span class="tag" id="trainTimeTag">--</span>
+              </div>
+              <div class="chart-box"><canvas id="trainingCurveChart"></canvas></div>
+            </div>
+            <div class="card">
+              <div class="card-header">
+                <div>
+                  <h3>Architecture Benchmark Comparison</h3>
+                  <p class="card-sub">Report poster baselines (SVM 88%, LSTM 92%, CNN 94%) vs Transformer</p>
+                </div>
+              </div>
+              <div class="chart-box"><canvas id="modelCompareChart"></canvas></div>
+            </div>
+          </div>
+
+          <!-- Detailed TP/FP/FN/TN & Config -->
+          <div class="grid-2-1" style="margin-top: 20px;">
+            <div class="card">
+              <div class="card-header">
+                <div>
+                  <h3>Class-wise Error Matrix (TP / FP / FN / TN)</h3>
+                  <p class="card-sub">Calculated directly from the confusion matrix above</p>
+                </div>
+              </div>
+              <div class="table-wrap">
+                <table class="data-table">
+                  <thead>
+                    <tr>
+                      <th>Class</th>
+                      <th>TP</th>
+                      <th>FP</th>
+                      <th>FN</th>
+                      <th>TN</th>
+                      <th>Precision</th>
+                      <th>Recall</th>
+                      <th>F1-Score</th>
+                    </tr>
+                  </thead>
+                  <tbody id="perClassTableBody"></tbody>
+                </table>
+              </div>
+            </div>
+            <div class="card">
+              <div class="card-header">
+                <div>
+                  <h3>Model Configuration</h3>
+                  <p class="card-sub">Report Table 5.2.4 specification</p>
+                </div>
+              </div>
+              <div id="modelConfigTable" class="kv-list"></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ================= VIEW 6: ABOUT REPORT ================= -->
+        <section class="view" id="view-about">
+          <div class="card about-hero">
+            <div class="eyebrow">Design Thinking &amp; Innovation Course · II B.Tech. I Semester (2026–27)</div>
+            <h2>EVSE Guard AI: Transformer-Based EV Charging Cyberattack Detection</h2>
+            <p>Department of Information Technology · Vignan's Institute of Information Technology (Autonomous), Visakhapatnam – 530 049 · November 2026</p>
+            <div class="guide-pill">
+              <span>Guided by:</span>
+              <strong>Dr. K. K. Deepika</strong>
+              <span>Associate Professor, VIIT</span>
+            </div>
+          </div>
+
+          <!-- System Architecture Flow -->
+          <div class="card" style="margin-top: 20px;">
+            <div class="card-header">
+              <div>
+                <h3>System Architecture Flow</h3>
+                <p class="card-sub">End-to-end processing pipeline matching Report Figure 5.1.1</p>
+              </div>
+            </div>
+            <div class="arch-flow">
+              <div class="arch-node"><span>01</span><strong>User Dashboard</strong><small>HTML5 / CSS3 / JS</small></div>
+              <div class="arch-arrow">→</div>
+              <div class="arch-node"><span>02</span><strong>CSV Upload</strong><small>python-multipart</small></div>
+              <div class="arch-arrow">→</div>
+              <div class="arch-node"><span>03</span><strong>Preprocessing</strong><small>Clean, Encode, Scale</small></div>
+              <div class="arch-arrow">→</div>
+              <div class="arch-node arch-highlight"><span>04</span><strong>Transformer AI</strong><small>PyTorch · 4 Heads</small></div>
+              <div class="arch-arrow">→</div>
+              <div class="arch-node"><span>05</span><strong>Classification</strong><small>5 Traffic Classes</small></div>
+              <div class="arch-arrow">→</div>
+              <div class="arch-node"><span>06</span><strong>SQLite &amp; Charts</strong><small>Persist &amp; Visualize</small></div>
+            </div>
+          </div>
+
+          <!-- Team + SDGs -->
+          <div class="grid-1-1" style="margin-top: 20px;">
+            <div class="card">
+              <div class="card-header">
+                <div>
+                  <h3>Project Team</h3>
+                  <p class="card-sub">Department of Information Technology, VIIT</p>
+                </div>
+              </div>
+              <div class="team-grid" id="teamGrid"></div>
+            </div>
+            <div class="card">
+              <div class="card-header">
+                <div>
+                  <h3>UN Sustainable Development Goals Mapped</h3>
+                  <p class="card-sub">Primary &amp; Secondary SDG alignment from Report pg. 2</p>
+                </div>
+              </div>
+              <div class="sdg-grid" id="sdgGrid"></div>
+            </div>
+          </div>
+
+          <!-- Tech Stack + Test Cases -->
+          <div class="grid-1-1" style="margin-top: 20px;">
+            <div class="card">
+              <div class="card-header">
+                <div>
+                  <h3>Software &amp; Technologies Used</h3>
+                  <p class="card-sub">Report Table 5.1.3 stack implemented directly in this app</p>
+                </div>
+              </div>
+              <div class="kv-list" id="techStackList"></div>
+            </div>
+            <div class="card">
+              <div class="card-header">
+                <div>
+                  <h3>Illustrative Test Cases</h3>
+                  <p class="card-sub">Report Table 5.4.3 expected behavior</p>
+                </div>
+              </div>
+              <div class="table-wrap">
+                <table class="data-table">
+                  <thead>
+                    <tr><th>#</th><th>Input Condition</th><th>Expected Output</th></tr>
+                  </thead>
+                  <tbody id="testCasesBody"></tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+
+          <!-- References -->
+          <div class="card" style="margin-top: 20px;">
+            <div class="card-header">
+              <div>
+                <h3>Literature Survey &amp; References</h3>
+                <p class="card-sub">Academic sources cited in Report Chapter 3 &amp; pg. 40</p>
+              </div>
+            </div>
+            <div id="referencesList" class="ref-list"></div>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <!-- Record Detail Modal -->
+  <div class="modal-backdrop" id="detailModal" style="display:none">
+    <div class="modal">
+      <div class="modal-header">
+        <h3 id="modalTitle">Detection Record Details</h3>
+        <button class="icon-btn" id="modalClose" aria-label="Close">✕</button>
+      </div>
+      <div class="modal-body" id="modalBody"></div>
+    </div>
+  </div>
+
+  <!-- Toast notification -->
+  <div class="toast-container" id="toastContainer"></div>
+</body>
+</html>

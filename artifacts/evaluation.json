@@ -1,0 +1,286 @@
+{
+  "source": "live_executed",
+  "framework": "NumPy 2.5.5 (Transformer)",
+  "trained_at": "2026-12-25 21:03:07",
+  "training_seconds": 46.87,
+  "dataset_records": 5000,
+  "train_records": 4000,
+  "test_records": 1000,
+  "config": {
+    "model": "Transformer Encoder (NumPy)",
+    "encoder_layers": 2,
+    "attention_heads": 4,
+    "embedding_dim": 64,
+    "batch_size": 32,
+    "epochs": 20,
+    "learning_rate": 0.001,
+    "dropout": 0.1,
+    "optimizer": "Adam",
+    "num_classes": 5,
+    "train_split": 0.8,
+    "test_split": 0.2
+  },
+  "metrics": {
+    "total_test_records": 1000,
+    "correct_predictions": 980,
+    "misclassified": 20,
+    "accuracy": 98.0,
+    "precision_macro": 98.04,
+    "recall_macro": 98.0,
+    "f1_macro": 98.0,
+    "confusion_matrix": [
+      [
+        191,
+        0,
+        9,
+        0,
+        0
+      ],
+      [
+        0,
+        193,
+        0,
+        0,
+        7
+      ],
+      [
+        2,
+        1,
+        197,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        200,
+        0
+      ],
+      [
+        0,
+        0,
+        1,
+        0,
+        199
+      ]
+    ],
+    "per_class": [
+      {
+        "class_id": 0,
+        "name": "Normal Traffic",
+        "short_name": "Normal",
+        "precision": 98.96,
+        "recall": 95.5,
+        "f1": 97.2,
+        "tp": 191,
+        "fp": 2,
+        "fn": 9,
+        "tn": 798,
+        "support": 200
+      },
+      {
+        "class_id": 1,
+        "name": "DoS Attack",
+        "short_name": "DoS",
+        "precision": 99.48,
+        "recall": 96.5,
+        "f1": 97.97,
+        "tp": 193,
+        "fp": 1,
+        "fn": 7,
+        "tn": 799,
+        "support": 200
+      },
+      {
+        "class_id": 2,
+        "name": "Data Tampering",
+        "short_name": "Tampering",
+        "precision": 95.17,
+        "recall": 98.5,
+        "f1": 96.81,
+        "tp": 197,
+        "fp": 10,
+        "fn": 3,
+        "tn": 790,
+        "support": 200
+      },
+      {
+        "class_id": 3,
+        "name": "Unauthorized Access",
+        "short_name": "Unauthorized",
+        "precision": 100.0,
+        "recall": 100.0,
+        "f1": 100.0,
+        "tp": 200,
+        "fp": 0,
+        "fn": 0,
+        "tn": 800,
+        "support": 200
+      },
+      {
+        "class_id": 4,
+        "name": "Malware-related Activity",
+        "short_name": "Malware",
+        "precision": 96.6,
+        "recall": 99.5,
+        "f1": 98.03,
+        "tp": 199,
+        "fp": 7,
+        "fn": 1,
+        "tn": 793,
+        "support": 200
+      }
+    ],
+    "class_distribution": [
+      200,
+      200,
+      200,
+      200,
+      200
+    ]
+  },
+  "history": [
+    {
+      "epoch": 1,
+      "train_loss": 0.2112,
+      "test_loss": 0.1004,
+      "train_acc": 93.27,
+      "test_acc": 97.2
+    },
+    {
+      "epoch": 2,
+      "train_loss": 0.0704,
+      "test_loss": 0.0924,
+      "train_acc": 97.95,
+      "test_acc": 97.5
+    },
+    {
+      "epoch": 3,
+      "train_loss": 0.0846,
+      "test_loss": 0.0631,
+      "train_acc": 97.78,
+      "test_acc": 98.1
+    },
+    {
+      "epoch": 4,
+      "train_loss": 0.0632,
+      "test_loss": 0.082,
+      "train_acc": 98.22,
+      "test_acc": 97.9
+    },
+    {
+      "epoch": 5,
+      "train_loss": 0.0762,
+      "test_loss": 0.0793,
+      "train_acc": 97.88,
+      "test_acc": 97.7
+    },
+    {
+      "epoch": 6,
+      "train_loss": 0.0487,
+      "test_loss": 0.0679,
+      "train_acc": 98.8,
+      "test_acc": 97.7
+    },
+    {
+      "epoch": 7,
+      "train_loss": 0.0625,
+      "test_loss": 0.0859,
+      "train_acc": 98.15,
+      "test_acc": 97.4
+    },
+    {
+      "epoch": 8,
+      "train_loss": 0.0546,
+      "test_loss": 0.0691,
+      "train_acc": 98.55,
+      "test_acc": 98.0
+    },
+    {
+      "epoch": 9,
+      "train_loss": 0.0527,
+      "test_loss": 0.0609,
+      "train_acc": 98.47,
+      "test_acc": 98.3
+    },
+    {
+      "epoch": 10,
+      "train_loss": 0.0549,
+      "test_loss": 0.0734,
+      "train_acc": 98.6,
+      "test_acc": 98.0
+    },
+    {
+      "epoch": 11,
+      "train_loss": 0.0525,
+      "test_loss": 0.0587,
+      "train_acc": 98.52,
+      "test_acc": 98.3
+    },
+    {
+      "epoch": 12,
+      "train_loss": 0.0504,
+      "test_loss": 0.0623,
+      "train_acc": 98.67,
+      "test_acc": 98.3
+    },
+    {
+      "epoch": 13,
+      "train_loss": 0.0728,
+      "test_loss": 0.077,
+      "train_acc": 97.85,
+      "test_acc": 98.0
+    },
+    {
+      "epoch": 14,
+      "train_loss": 0.0514,
+      "test_loss": 0.0846,
+      "train_acc": 98.62,
+      "test_acc": 97.7
+    },
+    {
+      "epoch": 15,
+      "train_loss": 0.043,
+      "test_loss": 0.0683,
+      "train_acc": 98.7,
+      "test_acc": 97.7
+    },
+    {
+      "epoch": 16,
+      "train_loss": 0.0428,
+      "test_loss": 0.0899,
+      "train_acc": 98.75,
+      "test_acc": 97.3
+    },
+    {
+      "epoch": 17,
+      "train_loss": 0.0494,
+      "test_loss": 0.0663,
+      "train_acc": 98.75,
+      "test_acc": 98.1
+    },
+    {
+      "epoch": 18,
+      "train_loss": 0.043,
+      "test_loss": 0.0531,
+      "train_acc": 98.85,
+      "test_acc": 98.7
+    },
+    {
+      "epoch": 19,
+      "train_loss": 0.0434,
+      "test_loss": 0.0576,
+      "train_acc": 98.8,
+      "test_acc": 98.7
+    },
+    {
+      "epoch": 20,
+      "train_loss": 0.0388,
+      "test_loss": 0.0694,
+      "train_acc": 98.88,
+      "test_acc": 98.0
+    }
+  ],
+  "param_count": 72901
+}
